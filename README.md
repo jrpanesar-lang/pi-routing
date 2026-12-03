@@ -1,5 +1,5 @@
 [README.md](https://github.com/user-attachments/files/35803168/README.md)
-# Storage or Retrieval? Locating Proactive Interference Inside a Language Model
+# Storage or Retrieval? Locating Proactive Interference Inside Large Language Models
 
 Code, data and figures for this study. The write-up is in `paper.pdf`.
 
