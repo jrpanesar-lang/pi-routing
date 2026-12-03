@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Routing conditions.}
+\label{tab:tables3}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{2.34in}l>{\raggedright\arraybackslash}p{1.91in}}
+\toprule
+Condition & Attention removed (query $\rightarrow$ key) & Old lines visible to & Purpose \\
+\midrule
+Natural & — & All later tokens & Behaviour without intervention \\
+Both & X $\rightarrow$ O & Line 18 and question & Both direct routes open \\
+Storage only & X $\rightarrow$ O, R $\rightarrow$ O & Line 18 only & Storage route alone \\
+Retrieval only & X $\rightarrow$ O, N $\rightarrow$ O & Question only & Retrieval route alone \\
+Neither & X $\rightarrow$ O, N $\rightarrow$ O, R $\rightarrow$ O & None & Reference for all route costs \\
+Clean & None; old target lines replaced by lines of other code words & — & No old values; check of neither \\
+Dummy storage & N $\rightarrow$ D & All later tokens & Control: two other lines hidden from line 18 \\
+Dummy retrieval & R $\rightarrow$ D & All later tokens & Control: two other lines hidden from the question \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize\textit{Note.} Token groups: O = old target lines; N = new line (line 18); X = all other list tokens, including line breaks; R = all tokens after the list (question, chat template, answer cue); D = the two control lines (part of X). Masks act in every layer and every head.}
+\end{table*}

@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\caption{Validity checks per model and load (mean differences in log P(correct), nats).}
+\label{tab:tables4}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllllll}
+\toprule
+Model & k & S0--S2 & Correct at k = 0 (\%) & Clean $-$ neither & Dummy storage $-$ natural & Dummy retrieval $-$ natural & Valid \\
+\midrule
+Qwen2.5-1.5B & 0 & Pass & 93 & 0.00 & 0.02 & 0.00 & Yes \\
+ & 1 & Pass & 93 & $-$0.05 & $-$0.07 & $-$0.05 & Yes \\
+ & 2 & Pass & 93 & $-$0.01 & $-$0.08 & $-$0.07 & Yes \\
+ & 4 & Pass & 93 & $-$0.04 & $-$0.01 & 0.06 & Yes \\
+ & 8 & Pass & 93 & $-$0.03 & $-$0.05 & 0.18 & Yes \\
+Qwen2.5-3B & 0 & Pass & 100 & 0.00 & 0.00 & 0.00 & Yes \\
+ & 1 & Pass & 100 & 0.00 & $-$0.19 & $-$0.08 & Yes \\
+ & 2 & Pass & 100 & 0.00 & $-$0.29 & $-$0.08 & Yes \\
+ & 4 & Pass & 100 & 0.05 & $-$0.25 & $-$0.02 & Yes \\
+ & 8 & Pass & 100 & 0.04 & $-$0.31 & 0.45 & Yes \\
+Qwen2.5-7B & 0 & Pass & 100 & 0.00 & 0.00 & 0.00 & Yes \\
+ & 1 & Pass & 100 & 0.00 & $-$0.02 & 0.02 & Yes \\
+ & 2 & Pass & 100 & 0.00 & $-$0.07 & 0.05 & Yes \\
+ & 4 & Pass & 100 & 0.01 & $-$0.06 & 0.05 & Yes \\
+ & 8 & Pass & 100 & 0.00 & $-$0.40 & 0.04 & Yes \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize\textit{Note.} S0: the scoring code reproduces the pilot scores. S1: a mask that removes nothing changes no output (largest difference 0.0000 nats). S2: hiding line 18 from all later tokens removes the correct answer (P(correct) \textless{} 0.01). A cell is valid if all checks hold, accuracy at k = 0 is at least 90\% and every difference lies within $\pm$0.5 nats.}
+\end{table*}

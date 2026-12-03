@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{The model’s top answer: current value / old value of the target / partner of another code word (counts out of 300 lists).}
+\label{tab:tables7}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllll}
+\toprule
+ &  & \multicolumn{4}{c}{Number of old values} \\
+\cmidrule(lr){3-6}
+Model & Condition & k = 1 & k = 2 & k = 4 & k = 8 \\
+\midrule
+Qwen2.5-1.5B & Natural & 149 / 143 / 8 & 45 / 247 / 8 & 8 / 289 / 3 & 2 / 271 / 27 \\
+ & Both & 168 / 107 / 25 & 65 / 186 / 49 & 21 / 224 / 55 & 9 / 171 / 120 \\
+ & Storage only & 239 / 0 / 61 & 188 / 0 / 112 & 116 / 0 / 184 & 27 / 2 / 271 \\
+ & Retrieval only & 243 / 31 / 26 & 147 / 106 / 47 & 34 / 199 / 67 & 14 / 165 / 121 \\
+Qwen2.5-3B & Natural & 213 / 87 / 0 & 112 / 188 / 0 & 69 / 231 / 0 & 5 / 294 / 1 \\
+ & Both & 261 / 39 / 0 & 157 / 143 / 0 & 116 / 175 / 9 & 27 / 128 / 145 \\
+ & Storage only & 296 / 0 / 4 & 281 / 0 / 19 & 193 / 0 / 107 & 42 / 2 / 256 \\
+ & Retrieval only & 275 / 20 / 5 & 178 / 111 / 11 & 71 / 213 / 16 & 110 / 104 / 86 \\
+Qwen2.5-7B & Natural & 267 / 32 / 1 & 234 / 66 / 0 & 200 / 100 / 0 & 124 / 175 / 1 \\
+ & Both & 293 / 5 / 2 & 268 / 23 / 9 & 227 / 59 / 14 & 113 / 144 / 43 \\
+ & Storage only & 296 / 0 / 4 & 257 / 0 / 43 & 163 / 0 / 137 & 56 / 2 / 242 \\
+ & Retrieval only & 250 / 41 / 9 & 95 / 188 / 17 & 17 / 248 / 35 & 15 / 249 / 36 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize\textit{Note.} Neither and clean are omitted; their errors are rare and can only be partners of other code words.}
+\end{table*}

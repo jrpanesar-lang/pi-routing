@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{Planned tests: mean paired difference in log P(correct), in nats, with 95\% bootstrap confidence intervals over 300 lists.}
+\label{tab:table1}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllll}
+\toprule
+ &  & \multicolumn{2}{c}{Effect, M [95\% CI]} &  \\
+\cmidrule(lr){3-4}
+Model & Test & k = 4 & k = 8 & Verdict \\
+\midrule
+Qwen2.5-1.5B & H1: Retrieval cost & 6.46 [6.00, 6.92] & 6.92 [6.56, 7.29] & Supported \\
+ & H2: Storage cost & 2.32 [2.05, 2.59] & 3.75 [3.53, 3.98] & Supported \\
+ & H3: Protection & 1.43 [1.05, 1.81] & 1.77 [1.48, 2.04] & Supported \\
+Qwen2.5-3B & H1: Retrieval cost & 12.72 [11.62, 13.83] & 8.08 [7.11, 9.06] & Supported \\
+ & H2: Storage cost & 2.42 [1.94, 2.92] & 5.99 [5.49, 6.49] & Supported \\
+ & H3: Protection & 7.19 [6.14, 8.24] & $-$3.35 [$-$4.42, $-$2.32] & Not supported \\
+Qwen2.5-7B & H1: Retrieval cost & 16.70 [15.96, 17.42] & 15.48 [14.79, 16.13] & Supported \\
+ & H2: Storage cost & 3.27 [2.76, 3.82] & 5.69 [5.16, 6.23] & Supported \\
+ & H3: Protection & 15.57 [14.82, 16.29] & 10.37 [9.50, 11.19] & Supported \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize\textit{Note.} Supported = mean above 0.5 nats and confidence interval above 0 at both k = 4 and k = 8; all model $\times$ load cells passed the validity checks (Table S4). Storage-to-retrieval cost ratio at k = 2: 1.5B, 0.36 [0.28, 0.45]; 3B, 0.09 [0.04, 0.15]; 7B, 0.10 [0.07, 0.14]. The planned order 1.5B \textgreater{} 3B \textgreater{} 7B was not met, so the model-size prediction is not supported.}
+\end{table*}

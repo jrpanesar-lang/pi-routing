@@ -1,0 +1,7 @@
+# Python 3.13.16, run in Google Colab on one NVIDIA L4 GPU (December 2026)
+torch==2.14.1          # Colab build: 2.14.1+cu130
+transformers==5.22.1
+numpy                  # versions preinstalled in Colab at the time of the run
+pandas
+matplotlib
+python-docx            # only for the Word versions of the tables and supplement

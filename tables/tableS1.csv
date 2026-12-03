@@ -1,0 +1,13 @@
+Setting,Value
+Models,"Qwen2.5-1.5B-Instruct, Qwen2.5-3B-Instruct, Qwen2.5-7B-Instruct (open weights, Hugging Face)"
+Precision and attention,bfloat16; eager attention; a custom 4D additive mask passed as the attention mask
+Hardware and software,NVIDIA L4; Python 3.13.16; PyTorch 2.14.1+cu130; Transformers 5.22.1
+List,24 lines of the form “code word: partner word”; the new value is always on line 18; old values on random lines among 1–16; 5 other code words fill the remaining lines; no code word on two adjacent lines
+Load,"k = 0, 1, 2, 4, 8 old values; 300 lists per k (seed = 1000 × k + i, i = 0–299); the same lists for all models"
+System prompt,"You keep track of code words. Each line gives a code word its current partner word. If a code word appears again, the newer line replaces the older one."
+User message,"The 24 lines, a blank line, then “What is the current partner word of <target>? Answer with one word.”"
+Answer cue,"The model’s chat template with the assistant turn opened, followed by “Answer:”; the next-token distribution is scored"
+Primary measure,"Log probability of the correct partner word, renormalised over the 24 partner words of the list (each a single token)"
+Accuracy,The partner word with the highest probability is the correct one
+Control lines,"2 non-target lines from lines 1–16, drawn at random per list"
+Statistics,"Paired differences per list; 95% percentile bootstrap confidence intervals (10,000 resamples, seed 2036); smallest effect of interest 0.5 nats"

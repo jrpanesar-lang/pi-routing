@@ -1,0 +1,9 @@
+Condition,Attention removed (query → key),Old lines visible to,Purpose
+Natural,—,All later tokens,Behaviour without intervention
+Both,X → O,Line 18 and question,Both direct routes open
+Storage only,"X → O, R → O",Line 18 only,Storage route alone
+Retrieval only,"X → O, N → O",Question only,Retrieval route alone
+Neither,"X → O, N → O, R → O",None,Reference for all route costs
+Clean,None; old target lines replaced by lines of other code words,—,No old values; check of neither
+Dummy storage,N → D,All later tokens,Control: two other lines hidden from line 18
+Dummy retrieval,R → D,All later tokens,Control: two other lines hidden from the question

@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{Data dictionary for the result files main\_\textless{}model\textgreater{}\_k\textless{}k\textgreater{}.csv (one row per list and condition).}
+\label{tab:tables8}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{1.95in}}
+\toprule
+Column & Meaning \\
+\midrule
+model & Qwen2.5 model size (1.5B, 3B, 7B) \\
+condition & Routing condition (Table S3) \\
+k & Number of old values of the target \\
+seed & List seed (1000 $\times$ k + i); identical across models \\
+n\_tokens & Prompt length in tokens \\
+logp\_correct & Log probability of the correct partner word, renormalised over the 24 partner words \\
+p\_correct & The same as a probability \\
+correct & True if the correct word has the highest probability \\
+answer\_type & Top answer: current, old (an old value of the target) or other key \\
+answer\_line & List line of the top answer (1--24) \\
+mass\_on\_list & Probability on the 24 partner words before renormalisation \\
+intrusion\_share & Share of the wrong-answer probability on old values \\
+p\_most\_recent\_old & Probability of the most recent old value \\
+p\_first\_old & Probability of the first old value \\
+margin & log P(correct) minus the log probability of the strongest old value \\
+\bottomrule
+\end{tabular}
+\end{table}
